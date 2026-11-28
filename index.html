@@ -252,46 +252,90 @@
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Engineering Portfolio</div>
-          <h1>Feyza Nur<span>Ustaoğlu</span></h1>
-          <div class="hero-role">Mechanical Engineer · Design · Analysis · Simulation</div>
-          <p class="hero-description">Mechanical Engineer focused on R&amp;D, mechanical design, CAE, and defense and aerospace applications, with hands-on project experience in structural analysis, CFD, vibration studies, dynamic system modelling, prototyping, manufacturing, and experimental validation.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Explore Projects <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
-            <a class="btn btn-secondary" href="./assets/Feyza-Nur-Ustaoglu-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
-          </div>
-       <div class="portrait-wrap reveal"
-     style="height: fit-content; min-height: 0; align-self: center;">
+    
+<section class="hero" id="home">
+  <div class="container hero-grid"
+       style="display:flex;
+              flex-wrap:wrap;
+              align-items:center;
+              justify-content:space-between;
+              gap:40px;">
 
-    <img class="portrait-photo"
-         data-local-image
-         src="./assets/feyza-portrait.jpg"
-         loading="eager"
-         fetchpriority="high"
-         decoding="async"
-         alt="Professional portrait of Feyza Nur Ustaoğlu"
-         width="1121"
-         height="1403"
-         style="display: block;
-                width: 100%;
-                height: auto !important;
-                max-height: 320px;
-                aspect-ratio: auto !important;
-                object-fit: contain;
-                background: transparent !important;">
+    <!-- LEFT SIDE: INTRODUCTION -->
+    <div class="hero-copy"
+         style="flex:1 1 520px;
+                min-width:0;
+                max-width:690px;">
 
-    <div class="portrait-caption">
-        <span>Mechanical Engineering</span>
-        <strong>Personal Portfolio</strong>
+      <div class="eyebrow">Engineering Portfolio</div>
+
+      <h1>Feyza Nur<span>Ustaoğlu</span></h1>
+
+      <div class="hero-role">
+        Mechanical Engineer · Design · Analysis · Simulation
+      </div>
+
+      <p class="hero-description">
+        Mechanical Engineer focused on R&amp;D, mechanical design,
+        CAE, and defense and aerospace applications, with hands-on
+        project experience in structural analysis, CFD, vibration
+        studies, dynamic system modelling, prototyping,
+        manufacturing, and experimental validation.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          Explore Projects ↗
+        </a>
+
+        <a class="btn btn-secondary" href="#contact">
+          Get in Touch
+        </a>
+
+        <a class="btn btn-secondary"
+           href="./assets/Feyza-Nur-Ustaoglu-CV.pdf"
+           target="_blank" rel="noopener">
+          Download CV ↓
+        </a>
+      </div>
     </div>
 
-</div>
+    <!-- RIGHT SIDE: PROFILE PHOTO -->
+    <div class="portrait-wrap reveal"
+         style="flex:0 1 230px;
+                width:230px;
+                max-width:230px;
+                margin-left:auto;
+                height:fit-content;
+                min-height:0;
+                align-self:center;">
+
+      <img class="portrait-photo"
+           data-local-image
+           src="./assets/feyza-portrait.jpg"
+           loading="eager"
+           fetchpriority="high"
+           decoding="async"
+           alt="Professional portrait of Feyza Nur Ustaoğlu"
+           width="1121"
+           height="1403"
+           style="display:block;
+                  width:100%;
+                  height:auto;
+                  aspect-ratio:auto;
+                  max-height:290px;
+                  object-fit:contain;
+                  background:transparent;">
+
+      <div class="portrait-caption">
+        <span>Mechanical Engineering</span>
+        <strong>Personal Portfolio</strong>
       </div>
-    </section>
+
+    </div>
+
+  </div>
+</section>
 
     <section class="section" id="about">
       <div class="container">
