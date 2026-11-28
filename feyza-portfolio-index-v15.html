@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071322">
+  <meta name="description" content="Engineering portfolio of Feyza Nur Ustaoğlu — Mechanical Engineer focused on R&D, mechanical design, CAE, structural analysis, CFD and simulation.">
+  <title>Feyza Nur Ustaoğlu | Mechanical Engineer</title>
+  <style>
+    :root {
+      --bg: #071322;
+      --bg-2: #09192a;
+      --panel: #0d2034;
+      --panel-2: #102941;
+      --line: rgba(141, 180, 216, .16);
+      --line-strong: rgba(83, 184, 255, .38);
+      --text: #edf5ff;
+      --muted: #a7bbd0;
+      --muted-2: #7891ab;
+      --blue: #53b8ff;
+      --blue-2: #178de0;
+      --cyan: #88e6ee;
+      --gold: #e5bd68;
+      --radius: 18px;
+      --max: 1180px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; letter-spacing: .005em;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image: linear-gradient(rgba(100, 157, 206, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 157, 206, .035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 88%);
+    }
+    body::after {
+      content: ""; position: fixed; width: 560px; height: 560px; right: -300px; top: 20%; z-index: -1;
+      border: 1px solid rgba(83,184,255,.07); border-radius: 50%; box-shadow: 0 0 0 40px rgba(83,184,255,.018), 0 0 0 90px rgba(83,184,255,.012);
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(18px); background: rgba(7,19,34,.88); border-bottom: 1px solid var(--line); }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: -.04em; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(83,184,255,.07); }
+    .brand-name { font-size: 12px; line-height: 1.2; font-weight: 780; letter-spacing: .095em; text-transform: uppercase; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted-2); font-size: 9px; letter-spacing: .19em; font-weight: 650; }
+    .nav-links { display: flex; align-items: center; gap: clamp(10px, 1.45vw, 20px); }
+    .nav-links a { color: var(--muted); font-size: 10px; font-weight: 680; letter-spacing: .035em; white-space: nowrap; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; color: var(--text); background: transparent; cursor: pointer; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--blue); text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 820; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--blue); }
+    .hero { min-height: 680px; display: grid; align-items: center; padding: 76px 0 78px; position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; width: 560px; height: 560px; right: 2%; top: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(20,141,224,.15), transparent 65%); filter: blur(10px); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(36px, 7vw, 86px); position: relative; z-index: 1; }
+    .hero-copy { max-width: 690px; }
+    h1 { margin: 18px 0 10px; font-size: clamp(44px, 6.2vw, 78px); line-height: .99; letter-spacing: -.067em; font-weight: 790; }
+    h1 span { display: block; color: var(--blue); }
+    .hero-role { margin: 22px 0 13px; color: #c9dbed; font-size: clamp(15px, 1.8vw, 19px); font-weight: 650; }
+    .hero-description { max-width: 630px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 11px; font-weight: 780; letter-spacing: .035em; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: #061321; border-color: var(--blue); }
+    .btn-primary:hover { background: #8bd2ff; }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: var(--blue); background: rgba(83,184,255,.08); }
+    /* Image sizing: adjust these values to resize the portrait and project thumbnails. */
+    .portrait-wrap { width: min(100%, 300px); justify-self: center; position: relative; padding: 14px; border: 1px solid var(--line-strong); border-radius: 26px; background: linear-gradient(145deg, rgba(16,43,67,.9), rgba(7,19,34,.94)); box-shadow: var(--shadow); }
+    .portrait-wrap::before { content: ""; position: absolute; inset: 28px -14px -14px 28px; border: 1px solid rgba(83,184,255,.22); border-radius: 26px; z-index: -1; }
+    .portrait-wrap::after { content: ""; position: absolute; width: 92px; height: 92px; right: -26px; top: -25px; border: 1px solid rgba(136,230,238,.28); border-radius: 50%; box-shadow: 0 0 0 12px rgba(136,230,238,.025), 0 0 0 24px rgba(136,230,238,.018); z-index: -1; }
+    .portrait-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; object-position: center; background: #d9dce2; border-radius: 17px; border: 1px solid rgba(194,220,244,.2); }
+    .portrait-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 5px 2px; color: var(--muted-2); font: 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; }
+    .portrait-caption strong { color: var(--cyan); font-weight: 650; }
+    .section { padding: 92px 0; border-top: 1px solid var(--line); position: relative; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 36px; }
+    .section-heading h2 { margin: 10px 0 0; font-size: clamp(30px, 4vw, 45px); line-height: 1.1; letter-spacing: -.05em; }
+    .section-intro { max-width: 480px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .about-panel { padding: clamp(23px, 3.2vw, 38px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(16,38,61,.78), rgba(9,24,41,.84)); }
+    .about-copy { max-width: 980px; }
+    .about-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .about-copy p + p { margin-top: 22px; padding-top: 0; border-top: 0; }
+    .timeline { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .timeline-item { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14,32,52,.62); }
+    .timeline-date { padding-top: 3px; color: var(--blue); font: 10px/1.6 ui-monospace, monospace; letter-spacing: .07em; }
+    .timeline-item h3 { margin: 0 0 5px; font-size: 14px; line-height: 1.4; }
+    .timeline-item .org { margin-bottom: 9px; color: #c5d8eb; font-size: 11px; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
+    .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(16,38,61,.9), rgba(9,24,41,.9)); transition: transform .22s ease, border-color .22s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .project-image { width: 100%; height: 180px; object-fit: contain; object-position: center; padding: 10px; background: linear-gradient(145deg, #0e243a, #081827); border-bottom: 1px solid var(--line); }
+    .project-image.contain { object-fit: contain; padding: 12px; }
+    .asset-image-fallback { min-height: 170px; display: grid; place-items: center; padding: 22px; text-align: center; color: var(--muted); background: linear-gradient(135deg, rgba(16,43,67,.92), rgba(7,19,34,.98)); border: 1px dashed var(--line-strong); font: 10px/1.7 ui-monospace, monospace; letter-spacing: .04em; }
+    .portrait-wrap .asset-image-fallback { min-height: 350px; border-radius: 17px; }
+    .project-art { height: 215px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 50% 50%, rgba(31,137,202,.22), transparent 44%), linear-gradient(135deg,#102b45,#081827); }
+    .project-art svg { width: min(78%, 310px); height: 180px; }
+    .project-photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 12px; border-bottom: 1px solid var(--line); background: rgba(5,16,29,.55); }
+    .project-photo-gallery.single { grid-template-columns: minmax(0, 1fr); max-width: 380px; margin-inline: auto; border-bottom: 0; }
+    .project-photo-figure { min-width: 0; margin: 0; }
+    .project-photo-gallery img { display: block; width: 100%; height: 132px; object-fit: contain; object-position: center; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #071626; }
+    .project-photo-gallery figcaption { margin-top: 6px; color: var(--muted-2); font-size: 9px; line-height: 1.45; text-align: center; }
+    @media (max-width: 430px) { .project-photo-gallery { gap: 7px; padding: 9px; } .project-photo-gallery img { height: 105px; } }
+    .project-content { padding: 23px; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 13px; }
+    .project-code { color: var(--muted-2); font: 9px ui-monospace, monospace; letter-spacing: .13em; }
+    .project-type { color: var(--cyan); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+    .project-content h3 { margin: 0 0 9px; font-size: 16px; line-height: 1.4; letter-spacing: -.025em; }
+    .project-content p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag { padding: 5px 8px; border: 1px solid rgba(137,177,215,.2); border-radius: 6px; color: #c6dbee; background: rgba(255,255,255,.025); font-size: 9px; }
+    .education-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 28px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: linear-gradient(120deg, rgba(17,50,78,.78), rgba(10,28,47,.84)); }
+    .project-link { display: inline-flex; margin-top: 17px; color: var(--blue); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+    .project-link:hover { color: var(--cyan); }
+    .certificate-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .certificate-group { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14,32,52,.64); }
+    .certificate-heading { display: flex; align-items: center; gap: 13px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .certificate-icon { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--cyan); font: 11px ui-monospace, monospace; }
+    .certificate-heading h3 { margin: 0 0 4px; font-size: 13px; }
+    .certificate-heading p { margin: 0; color: var(--muted-2); font-size: 10px; }
+    .certificate-list { display: grid; }
+    .certificate-item { padding: 13px 0; border-bottom: 1px solid rgba(141,180,216,.1); }
+    .certificate-item:last-child { border-bottom: 0; }
+    .certificate-item strong { display: block; margin-bottom: 3px; color: #dceafa; font-size: 11px; line-height: 1.5; }
+    .certificate-item span { display: block; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .certificate-item a { display: inline-block; margin-top: 5px; color: var(--blue); font-size: 10px; font-weight: 700; }
+
+    .education-card h3 { margin: 8px 0 4px; font-size: 19px; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .education-year { color: var(--cyan); font: 11px ui-monospace, monospace; letter-spacing: .08em; white-space: nowrap; }
+    .education-mark { width: 66px; height: 66px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 17px; color: var(--blue); background: rgba(83,184,255,.06); }
+    .education-mark svg { width: 34px; height: 34px; }
+    .training-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .training-card { min-width: 0; display: grid; grid-template-columns: 125px 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14,32,52,.64); }
+    .training-card img { width: 100%; height: 100%; min-height: 145px; max-height: 170px; object-fit: contain; padding: 8px; background: #10263d; }
+    .training-copy { padding: 20px; }
+    .training-label { display: block; margin-bottom: 8px; color: var(--cyan); font: 9px ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .training-copy h3 { margin: 0 0 8px; font-size: 13px; line-height: 1.45; }
+    .training-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .training-card.text-only { grid-template-columns: 1fr; }
+    .training-card.text-only .training-copy { padding: 23px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .skill-group { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14,32,52,.62); }
+    .skill-group h3 { margin: 0 0 15px; font-size: 12px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill { display: inline-flex; padding: 6px 9px; border: 1px solid rgba(137,177,215,.2); border-radius: 7px; color: #c5d9eb; background: rgba(255,255,255,.02); font-size: 10px; }
+    .achievement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .achievement { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(14,32,52,.6); }
+    .achievement-symbol { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--cyan); font: 11px ui-monospace, monospace; }
+    .achievement h3 { margin: 0 0 5px; font-size: 12px; }
+    .achievement p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; }
+    .reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .reference-card { min-width: 0; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(16,38,61,.88), rgba(9,24,41,.9)); }
+    .reference-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .reference-type { color: var(--cyan); font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .reference-index { color: var(--muted-2); font: 9px ui-monospace, monospace; letter-spacing: .12em; }
+    .reference-card h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+    .reference-role { margin: 0 0 7px; color: #c9dced; font-size: 11px; font-weight: 650; }
+    .reference-organization { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; }
+    .reference-note { margin: 16px 0 0; color: var(--muted-2); font-size: 10px; line-height: 1.75; }
+    .reference-stamp { color: var(--blue); font: 9px ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; }
+    .contact-panel { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; padding: 36px; border: 1px solid var(--line-strong); border-radius: 24px; background: radial-gradient(circle at 92% 7%, rgba(20,141,224,.18), transparent 36%), linear-gradient(135deg, #102a43, #0a1a2c); }
+    .contact-panel h2 { margin: 12px 0 14px; font-size: clamp(32px, 4vw, 47px); line-height: 1.07; letter-spacing: -.055em; }
+    .contact-panel p { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .contact-details { display: flex; flex-direction: column; justify-content: center; gap: 11px; }
+    .contact-line { display: block; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: rgba(0,0,0,.12); color: #c9dced; font-size: 11px; overflow-wrap: anywhere; }
+    .contact-line span { display: block; margin-bottom: 4px; color: var(--muted-2); font-size: 9px; text-transform: uppercase; letter-spacing: .13em; }
+    .contact-line a { color: #d9edff; }
+    .contact-line a:hover { color: var(--cyan); }
+    footer { padding: 23px 0; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 9px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-mark { color: var(--blue); font: 9px ui-monospace, monospace; letter-spacing: .12em; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 1020px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 9px; }
+      .hero-grid { gap: 42px; }
+      .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .training-grid, .certificate-groups, .reference-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 17px 24px 21px; background: rgba(7,19,34,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 12px; }
+      .hero { min-height: unset; padding: 62px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { order: 1; }
+      .portrait-wrap { order: 0; width: min(68%, 250px); }
+      h1 { font-size: clamp(43px, 12vw, 63px); }
+      .hero-description { font-size: 12px; }
+      .section { padding: 72px 0; }
+      .section-heading { display: block; margin-bottom: 27px; }
+      .section-intro { margin-top: 14px; }
+      .timeline, .cards, .skills-grid, .achievement-grid, .certificate-groups, .contact-panel { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 7px; }
+      .education-card { padding: 22px; }
+      .education-year { font-size: 9px; }
+      .training-card { grid-template-columns: 105px 1fr; }
+      .training-card img { min-height: 135px; max-height: 150px; }
+      .reference-card { padding: 20px; }
+      .reference-card h3 { font-size: 14px; }
+      .contact-panel { padding: 26px; gap: 23px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 430px) {
+      .training-card { grid-template-columns: 1fr; }
+      .training-card img { height: 135px; min-height: 0; max-height: 135px; }
+      .portrait-wrap { width: min(70%, 230px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Feyza Nur Ustaoğlu — home">
+        <span class="brand-mark">FN</span>
+        <span class="brand-name">Feyza Nur Ustaoğlu<small>Mechanical Engineer</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#training">Training</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Highlights</a>
+        <a href="#references">References</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Engineering Portfolio</div>
+          <h1>Feyza Nur<span>Ustaoğlu</span></h1>
+          <div class="hero-role">Mechanical Engineer · Design · Analysis · Simulation</div>
+          <p class="hero-description">Mechanical Engineer focused on R&amp;D, mechanical design, CAE, and defense and aerospace applications, with hands-on project experience in structural analysis, CFD, vibration studies, dynamic system modelling, prototyping, manufacturing, and experimental validation.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            <a class="btn btn-secondary" href="./assets/Feyza-Nur-Ustaoglu-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+          </div>
+        </div>
+        <div class="portrait-wrap reveal">
+          <img class="portrait-photo" data-local-image src="./assets/feyza-portrait.jpg" loading="eager" fetchpriority="high" decoding="async" alt="Professional portrait of Feyza Nur Ustaoğlu" width="1121" height="1403">
+          <div class="portrait-caption"><span>Mechanical Engineering</span><strong>Personal Portfolio</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">01 / Professional Profile</div><h2>About Me</h2></div>
+          <p class="section-intro">My engineering background, project experience, technical interests, and the areas in which I aim to contribute.</p>
+        </div>
+        <div class="about-panel reveal">
+          <div class="about-copy">
+            <p>Mechanical Engineer passionate about R&amp;D, mechanical design, CAE, and defense systems, with hands-on experience in structural analysis, CFD, vibration analysis, dynamic system modeling, and product development. I am particularly interested in contributing to defense and aerospace engineering projects.</p>
+            <p>During my academic journey, I worked on multidisciplinary engineering projects involving mechanical design, finite element analysis (FEA), computational fluid dynamics (CFD), MATLAB/Simulink, prototyping, manufacturing, and experimental validation. These experiences strengthened my analytical thinking, problem-solving abilities, and practical engineering skills.</p>
+            <p>My graduation project focused on the design and development of a Remote-Controlled Weapon System (RCWS) integrated with a Tuned Mass Damper (TMD) to reduce recoil-induced vibrations. The project involved mechanical system design, modal, harmonic response, and transient structural analyses, dynamic system modeling, TMD optimization, prototype manufacturing, and experimental validation.</p>
+            <p>In addition, I conducted terminal ballistic analyses using LS-DYNA and aerodynamic and aerothermal CFD simulations of 7.62 mm ammunition using OpenFOAM, expanding my expertise in impact mechanics, structural analysis, CFD, and numerical simulation.</p>
+            <p>I am seeking opportunities in R&amp;D, Mechanical Design, Structural Analysis, CAE, and Dynamics &amp; Control Engineering, particularly within the defense and aerospace industries, where I can contribute to challenging engineering projects while continuously expanding my technical knowledge and professional skills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">02 / Professional Background</div><h2>Experience</h2></div>
+          <p class="section-intro">Industrial and R&amp;D experience gained through internships and project-based work across electromechanical systems, manufacturing, and engineering processes.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">DEC 2025<br>— JUN 2026</div>
+            <div><h3>R&amp;D Engineering Intern</h3><div class="org">SANLAB</div><p>Contributed to simulation-based R&amp;D activities and electromechanical systems. Supported mechanical design, system integration, prototype development, and testing and validation activities.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">JUL 2025<br>— AUG 2025</div>
+            <div><h3>Engineering Intern</h3><div class="org">Istanbul Silah ve Savunma Sanayi</div><p>Gained practical exposure to manufacturing and assembly processes, CNC machining, production workflows, and quality-control activities in a defense manufacturing environment.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">JUN 2024<br>— DEC 2024</div>
+            <div><h3>Project Employee</h3><div class="org">Nurol Teknoloji</div><p>Contributed to a corporate sustainability project focused on environmental considerations and sustainability-oriented alternatives for defense technology applications.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">AUG 2024<br>— SEP 2024</div>
+            <div><h3>Manufacturing Engineering Intern</h3><div class="org">Asmelta Die Casting</div><p>Worked on mold design activities using SolidWorks, casting simulations using MAGMASOFT, and mold assembly and testing processes.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">JUL 2023<br>— AUG 2023</div>
+            <div><h3>Mechanical Engineering Intern</h3><div class="org">Asmelta Die Casting</div><p>Gained hands-on experience with conventional machining, CNC manufacturing, CMM measurements, and dimensional quality inspections.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">03 / Selected Work</div><h2>Projects</h2></div>
+          <p class="section-intro">Selected academic and competition projects demonstrating my work in mechanical system development, structural dynamics, computational fluid dynamics, and numerical analysis.</p>
+        </div>
+        <div class="cards">
+          <article class="project-card reveal">
+            <img class="project-image" data-local-image src="./assets/rcws-prototype.jpg" alt="Prototype developed for a mechanical vibration-control graduation project" loading="lazy">
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 01</span><span class="project-type">Graduation Project</span></div>
+              <h3>RCWS Mechanical Design &amp; Tuned Mass Damper (TMD)</h3>
+              <p>Designed and manufactured a functional mechanical prototype integrating a tuned mass damper. The project combined 3D CAD development, modal, harmonic and transient structural analyses, subsystem integration, and experimental evaluation of vibration response. The project summary reports a 72% reduction in simulated barrel-tip displacement, plus reductions in peak acceleration during impact and firing tests.</p>
+              <div class="tag-row"><span class="tag">SolidWorks</span><span class="tag">ANSYS Mechanical</span><span class="tag">Structural Dynamics</span><span class="tag">Prototype</span><span class="tag">Experimental Validation</span></div>
+              <a class="project-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7486887708863361025/" target="_blank" rel="noopener">View graduation project update on LinkedIn ↗</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <img class="project-image contain" data-local-image src="./assets/aerothermal-cfd.jpg" alt="CFD pressure and flow-field contours from an aerothermal analysis" loading="lazy">
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 02</span><span class="project-type">CFD / Thermal Systems</span></div>
+              <h3>Aerodynamic &amp; Aerothermal CFD Analysis</h3>
+              <p>Developed a 2D axisymmetric computational model to study compressible external flow under different high-speed conditions. Evaluated pressure, velocity, density and temperature fields, reviewed mesh sensitivity, and visualized the flow results.</p>
+              <div class="tag-row"><span class="tag">OpenFOAM</span><span class="tag">ParaView</span><span class="tag">CFD</span><span class="tag">Compressible Flow</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <img class="project-image contain" data-local-image src="./assets/terminal-analysis.jpg" alt="Numerical results from an explicit dynamic material-response study" loading="lazy">
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 03</span><span class="project-type">Explicit Dynamics / FEA</span></div>
+              <h3>Terminal Ballistics — Material Characterization &amp; Numerical Analysis</h3>
+              <p>Combined experimental tensile-test data with explicit-dynamics finite element analysis. The study included a literature-based reference-model verification, calibration of a Johnson–Cook plasticity model for Al 7075-T651, and comparative assessment of material response, damage evolution and energy absorption.</p>
+              <div class="tag-row"><span class="tag">LS-DYNA</span><span class="tag">Explicit Dynamics</span><span class="tag">Material Modelling</span><span class="tag">Validation</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-photo-gallery" aria-label="TEKNOFEST 2025 Air Defense Systems competition photographs">
+              <figure class="project-photo-figure"><img data-local-image src="./assets/teknofest-2025-air-defense-finalist.jpg" alt="Air Defense Systems competition finalist team and project table at TEKNOFEST 2025" loading="lazy"><figcaption>Competition finalist stage</figcaption></figure>
+              <figure class="project-photo-figure"><img data-local-image src="./assets/teknofest-2025-air-defense-team.jpg" alt="Aeronist engineering and jury team at TEKNOFEST 2025" loading="lazy"><figcaption>Jury and engineering team</figcaption></figure>
+            </div>
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 04</span><span class="project-type">Competition Project</span></div>
+              <h3>Air Defense Systems — TEKNOFEST 2025</h3>
+              <p>Served as Mechanical Team Captain with Aeronist Skypulse / Aeronist Aerospace. Contributed to mechanical design, CAD modelling, prototyping, manufacturing coordination, assembly and system integration. The team became a finalist among 515 teams and placed 5th in Türkiye.</p>
+              <div class="tag-row"><span class="tag">Mechanical Team Captain</span><span class="tag">CAD</span><span class="tag">Prototyping</span><span class="tag">Türkiye 5th</span></div>
+              <a class="project-link" href="https://tr.linkedin.com/posts/feyza-nur-ustaoglu-0ab19521a_teknofest-aselsan-havasavunmasistemleri-activity-7375246986200993792-u-5W" target="_blank" rel="noopener">View LinkedIn post ↗</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art" role="img" aria-label="Technical blueprint illustration representing an autonomous passenger vehicle chassis">
+              <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#5bb9f3" stroke-width="1" opacity=".45"><path d="M22 34H338M22 155H338M60 15V176M300 15V176" stroke-dasharray="4 6"/><path d="M64 108L91 69H265L297 108V137H64V108Z"/><path d="M103 71L119 45H239L257 71M116 46L104 105M240 46L256 105"/></g>
+                <g stroke="#8ad9ff" stroke-width="2"><path d="M46 137H314M74 137V151M286 137V151M96 108H264M110 82H250"/><circle cx="104" cy="139" r="17"/><circle cx="276" cy="139" r="17"/><circle cx="104" cy="139" r="6"/><circle cx="276" cy="139" r="6"/></g>
+                <g fill="#88e6ee"><circle cx="180" cy="92" r="4"/><circle cx="180" cy="55" r="3"/></g>
+                <g fill="#8db7d6" font-family="monospace" font-size="9" letter-spacing="1"><text x="24" y="20">AUTONOMOUS MOBILITY</text><text x="251" y="177">2024 / ROBOTAXI</text></g>
+              </svg>
+            </div>
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 05</span><span class="project-type">Competition Project</span></div>
+              <h3>TEKNOFEST 2024 — Robotaksi Passenger Autonomous Vehicle Competition</h3>
+              <p>Participated in the Robotaxi passenger autonomous vehicle competition as part of a multidisciplinary team. Contributed to structural analysis activities; the team reached the finalist stage.</p>
+              <div class="tag-row"><span class="tag">Autonomous Vehicle</span><span class="tag">Structural Analysis</span><span class="tag">Team Project</span><span class="tag">Finalist</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-photo-gallery single" aria-label="TEKNOFEST 2026 Air Defense Systems prototype photograph">
+              <figure class="project-photo-figure"><img data-local-image src="./assets/teknofest-2026-air-defense-prototype.jpg" alt="Prototype of the air defense system prepared for the 2026 TEKNOFEST competition" loading="lazy"><figcaption>Air defense systems prototype · 2026 application</figcaption></figure>
+            </div>
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 06</span><span class="project-type">Competition Application</span></div>
+              <h3>Air Defense Systems — TEKNOFEST 2026 Application</h3>
+              <p>Applied to the 2026 TEKNOFEST Air Defense Systems Competition with the engineering team. The shared photograph shows the prototype developed for this competition cycle.</p>
+              <div class="tag-row"><span class="tag">TEKNOFEST 2026</span><span class="tag">Air Defense Systems</span><span class="tag">Prototype Development</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <img class="project-image contain" data-local-image src="./assets/wishbone-fea.jpg" alt="Lower wishbone finite element analysis result" loading="lazy">
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 07</span><span class="project-type">NUMESYS · Structural Analysis</span></div>
+              <h3>Lower Wishbone Structural Optimization</h3>
+              <p>Evaluated five geometric configurations and three material alternatives for a Double Wishbone suspension lower control arm. The study used linear static FEA, mesh-independence assessment and a multi-criteria comparison of stress, deformation, mass and safety factor.</p>
+              <div class="tag-row"><span class="tag">ANSYS Mechanical</span><span class="tag">FEA</span><span class="tag">Design Optimization</span><span class="tag">Mesh Sensitivity</span></div>
+              <a class="project-link" href="https://tr.linkedin.com/posts/feyza-nur-ustaoglu-0ab19521a_structuralcamp-activity-7436779231721889792-Wp7E" target="_blank" rel="noopener">View LinkedIn post ↗</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art" role="img" aria-label="Technical illustration of an aircraft wing and winglet">
+              <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#4caeea" stroke-width="1" opacity=".45"><path d="M22 30H338M22 95H338M22 160H338M70 15V176M180 15V176M290 15V176" stroke-dasharray="3 6"/></g>
+                <path d="M55 130L270 54L298 64L105 145L55 130Z" fill="#153c5a" stroke="#8ad9ff" stroke-width="2"/><path d="M270 54L286 23L302 28L298 64" stroke="#8ad9ff" stroke-width="2"/><path d="M96 116L121 137M135 102L161 124M175 88L201 110M215 74L239 95" stroke="#4caeea" stroke-dasharray="3 4"/>
+                <g fill="#88e6ee"><circle cx="298" cy="64" r="4"/><circle cx="55" cy="130" r="4"/></g>
+                <g fill="#8db7d6" font-family="monospace" font-size="9" letter-spacing="1"><text x="24" y="20">ONERA M6 WINGLET STUDY</text><text x="253" y="177">CFD / OPTIMIZATION</text></g>
+              </svg>
+            </div>
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 08</span><span class="project-type">NUMESYS · CFD</span></div>
+              <h3>ONERA M6 Winglet Aerodynamic Optimization</h3>
+              <p>Compared winglet cant-angle configurations of 0°, 15° and 30°. Reviewed lift and drag coefficients, pressure distributions, flow-field characteristics and mesh sensitivity to assess aerodynamic performance.</p>
+              <div class="tag-row"><span class="tag">CFD</span><span class="tag">Aerodynamics</span><span class="tag">Lift &amp; Drag</span><span class="tag">Mesh Study</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art" role="img" aria-label="Technical blueprint illustration of a five degree-of-freedom robotic arm mounted on a mobile platform">
+              <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#4caeea" stroke-width="1" opacity=".42"><path d="M22 30H338M22 95H338M22 160H338M70 12V178M180 12V178M290 12V178" stroke-dasharray="3 6"/></g>
+                <g stroke="#8ad9ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 137L153 117L165 77L202 58L231 70L250 43"/><path d="M238 38L253 42L248 58M250 43L265 35"/><path d="M112 137H162L175 155H100L112 137Z"/><path d="M111 157V166M160 157V166M116 166H156"/></g>
+                <g fill="#88e6ee" stroke="#071322" stroke-width="2"><circle cx="153" cy="117" r="7"/><circle cx="165" cy="77" r="7"/><circle cx="202" cy="58" r="7"/><circle cx="231" cy="70" r="7"/><circle cx="250" cy="43" r="6"/></g>
+                <g fill="#8db7d6" font-family="monospace" font-size="9" letter-spacing="1"><text x="24" y="20">5-DOF ROBOTIC ARM CONCEPT</text><text x="235" y="177">MOBILE ROBOTICS</text></g>
+              </svg>
+            </div>
+            <div class="project-content">
+              <div class="project-top"><span class="project-code">PRJ. 09</span><span class="project-type">Independent Design Study</span></div>
+              <h3>5-DOF Mobile Robotic Arm Design</h3>
+              <p>Developed a mobile robotic-arm concept combining a wheeled platform with a five-degree-of-freedom manipulator. The design study covered mechanical architecture, joint arrangement, kinematic modelling and the Denavit–Hartenberg parameter framework.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">04 / Academic Background</div><h2>Education</h2></div>
+          <p class="section-intro">My academic foundation in mechanical engineering.</p>
+        </div>
+        <article class="education-card reveal">
+          <div>
+            <div class="eyebrow">Undergraduate Degree</div>
+            <h3>B.Sc. in Mechanical Engineering</h3>
+            <p>Istanbul University-Cerrahpaşa · Faculty of Engineering · Türkiye</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px">
+            <div class="education-year">2021 — 2026</div>
+            <div class="education-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v7"/></svg></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="training">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">05 / Technical Development</div><h2>Training &amp; Programs</h2></div>
+          <p class="section-intro">Specialized technical training is listed separately from my university education, with key topics and practical coursework.</p>
+        </div>
+        <div class="training-grid">
+          <article class="training-card text-only reveal">
+            <div class="training-copy"><span class="training-label">NUMESYS · Structural Analysis</span><h3>Structural Analysis Training Camp</h3><p>Completed practical FEA training covering stress analysis, nonlinear structural behaviour, contact mechanics, buckling, modal analysis and bolted-joint modelling.</p></div>
+          </article>
+          <article class="training-card text-only reveal">
+            <div class="training-copy"><span class="training-label">NUMESYS · Computational Fluid Dynamics</span><h3>CFD Training Camp</h3><p>Completed CFD-focused training and an ONERA M6 winglet project involving cant-angle comparison, aerodynamic coefficients, pressure distributions, flow visualisation and mesh-sensitivity assessment.</p></div>
+          </article>
+          <article class="training-card text-only reveal">
+            <div class="training-copy"><span class="training-label">17-Week Technical Program</span><h3>TEI–TUSAŞ Aviation Engines School</h3><p>Completed an intensive program covering aviation-engine fundamentals, design principles, operating concepts, performance, production and maintenance processes.</p></div>
+          </article>
+          <article class="training-card text-only reveal">
+            <div class="training-copy"><span class="training-label">BİAS Engineering</span><h3>Mechanical System Simulation &amp; FEA Training</h3><p>Participated in “Adams View for Mechanical System Simulation” and “Introduction to Finite Element Analysis with MSC Apex”, gaining exposure to multibody-system simulation and FEA workflows.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">06 / Continuous Learning</div><h2>Certificates &amp; Programs</h2></div>
+          <p class="section-intro">Selected certificates, learning programs and professional-development activities. Formal certificate files can be linked individually when the documents are added.</p>
+        </div>
+        <div class="certificate-groups">
+          <article class="certificate-group reveal">
+            <div class="certificate-heading"><span class="certificate-icon">01</span><div><h3>Quality, Safety &amp; Professional Practice</h3><p>Management-system awareness and professional development.</p></div></div>
+            <div class="certificate-list">
+              <div class="certificate-item"><strong>ISO 9001 Awareness Training</strong><span>Sigmacert Global · Eğitim Sepeti</span><a href="https://tr.linkedin.com/posts/feyza-nur-ustaoglu-0ab19521a_iso-9001-activity-7245845749488336897-NJls" target="_blank" rel="noopener">View LinkedIn post ↗</a></div>
+              <div class="certificate-item"><strong>ISO 45001 Occupational Health &amp; Safety Management System Training</strong><span>Sigmacert Global · Eğitim Sepeti</span></div>
+              <div class="certificate-item"><strong>VII. Civil Aviation Summit</strong><span>Participation certificate · Istanbul Commerce University Civil Aviation Community</span><a href="https://tr.linkedin.com/posts/feyza-nur-ustaoglu-0ab19521a_civilaviation-aviation-networking-career-activity-7275536276978565120-9TGH" target="_blank" rel="noopener">View LinkedIn post ↗</a></div>
+              <div class="certificate-item"><strong>BAT Turkey Leadership School</strong><span>Leadership development program</span></div>
+            </div>
+          </article>
+          <article class="certificate-group reveal">
+            <div class="certificate-heading"><span class="certificate-icon">02</span><div><h3>Digital Technology &amp; Data</h3><p>Foundational learning across software, AI and digital systems.</p></div></div>
+            <div class="certificate-list">
+              <div class="certificate-item"><strong>IBM SkillsBuild Fundamentals</strong><span>Cybersecurity Fundamentals · Artificial Intelligence Fundamentals · Data Fundamentals · Web Development Fundamentals</span></div>
+              <div class="certificate-item"><strong>CyberStart Program</strong><span>IBM &amp; Kodluyoruz · Cybersecurity learning program</span><a href="https://tr.linkedin.com/posts/feyza-nur-ustaoglu-0ab19521a_cyberstart-activity-7247226302993158144-Gq0v" target="_blank" rel="noopener">View LinkedIn post ↗</a></div>
+              <div class="certificate-item"><strong>Huawei Cloud Acceleration Program</strong><span>Cloud technology learning program</span></div>
+              <div class="certificate-item"><strong>Miuul Machine Learning Program</strong><span>Machine learning education</span></div>
+              <div class="certificate-item"><strong>Yapı Kredi × Bahçeşehir University Technology Program</strong><span>UNITAR-accredited participation certificate</span></div>
+              <div class="certificate-item"><strong>Teknolojide Fırsat Eşitliği</strong><span>Technology learning and development program</span></div>
+            </div>
+          </article>
+          <article class="certificate-group reveal">
+            <div class="certificate-heading"><span class="certificate-icon">03</span><div><h3>Automotive &amp; Mobility Technologies</h3><p>Specialized learning in autonomous driving technologies.</p></div></div>
+            <div class="certificate-list">
+              <div class="certificate-item"><strong>Otonom Sürüş Teknolojileri Uzmanlık Programı – Temel Eğitim Sertifikası</strong><span>Republic of Türkiye Ministry of Industry and Technology · Milli Teknoloji Akademisi. Completed the 10-session Basic Training Program in Autonomous Driving Technologies.</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">07 / Engineering Toolkit</div><h2>Technical Skills</h2></div>
+          <p class="section-intro">Engineering software and practical capabilities listed in my technical skill set. The categories describe the areas in which I have used or studied these tools.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group reveal"><h3>01 / Mechanical Design &amp; CAD</h3><div class="skill-list"><span class="skill">SolidWorks</span><span class="skill">Siemens NX</span><span class="skill">CATIA</span><span class="skill">Autodesk Inventor</span><span class="skill">AutoCAD</span><span class="skill">LibreCAD</span></div></div>
+          <div class="skill-group reveal"><h3>02 / Structural Analysis &amp; CAE</h3><div class="skill-list"><span class="skill">ANSYS Mechanical</span><span class="skill">LS-DYNA</span><span class="skill">Abaqus</span></div></div>
+          <div class="skill-group reveal"><h3>03 / CFD &amp; Simulation</h3><div class="skill-list"><span class="skill">OpenFOAM</span><span class="skill">ANSYS Fluent</span><span class="skill">Simcenter FLOEFD</span><span class="skill">ParaView</span><span class="skill">MAGMASOFT</span></div></div>
+          <div class="skill-group reveal"><h3>04 / Electronics Design</h3><div class="skill-list"><span class="skill">Altium Designer</span><span class="skill">KiCAD</span></div></div>
+          <div class="skill-group reveal"><h3>05 / Engineering &amp; Programming</h3><div class="skill-list"><span class="skill">MATLAB / Simulink</span><span class="skill">Python</span><span class="skill">C / C++</span><span class="skill">Arduino</span><span class="skill">OpenRocket</span></div></div>
+          <div class="skill-group reveal"><h3>06 / Manufacturing &amp; Prototyping</h3><div class="skill-list"><span class="skill">CNC Machining</span><span class="skill">3D Printing</span><span class="skill">Die Casting</span><span class="skill">Assembly</span><span class="skill">CMM Measurement</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">08 / Competition &amp; Recognition</div><h2>Competition Highlights</h2></div>
+          <p class="section-intro">A few milestones from engineering competitions and technical development programs.</p>
+        </div>
+        <div class="achievement-grid">
+          <article class="achievement reveal"><div class="achievement-symbol">05</div><div><h3>TEKNOFEST 2025 · Türkiye 5th Place</h3><p>Air Defense Systems Competition · Mechanical Team Captain with Aeronist Skypulse. Finalist among 515 teams.</p></div></article>
+          <article class="achievement reveal"><div class="achievement-symbol">24</div><div><h3>TEKNOFEST 2024 · Robotaxi Finalist</h3><p>Robotaxi Passenger Autonomous Vehicle Competition · Team participation with a focus on structural analysis.</p></div></article>
+          <article class="achievement reveal"><div class="achievement-symbol">4th</div><div><h3>Design Together with BIM and Digital Twin Competition · 4th Place</h3><p>Team achievement in the 12th competition organized by the ITU Engineering Preparation Club. The team received 4th place for its Smart Library Design project.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="references">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">09 / Professional Network</div><h2>References</h2></div>
+          <p class="section-intro">Academic and professional references connected to my education, project work, and industry experience.</p>
+        </div>
+        <div class="reference-grid">
+          <article class="reference-card reveal">
+            <div class="reference-card-top"><span class="reference-type">Academic Reference</span><span class="reference-index">REF. 01</span></div>
+            <h3>Assoc. Prof. Dr. Ömür Can Özgüney</h3>
+            <p class="reference-role">Graduation Project Advisor</p>
+            <p class="reference-organization">Istanbul University-Cerrahpasa · Department of Mechanical Engineering</p>
+          </article>
+          <article class="reference-card reveal">
+            <div class="reference-card-top"><span class="reference-type">Professional Reference</span><span class="reference-index">REF. 02</span></div>
+            <h3>Gül Nihan Topçu</h3>
+            <p class="reference-role">Mechanical Engineer</p>
+            <p class="reference-organization">Istanbul Firearms and Defense Industry Inc.</p>
+          </article>
+          <article class="reference-card reveal">
+            <div class="reference-card-top"><span class="reference-type">Academic Reference</span><span class="reference-index">REF. 03</span></div>
+            <h3>Assistant Professor Murat Kucur</h3>
+            <p class="reference-role">Thermal Design Project Advisor</p>
+            <p class="reference-organization">Istanbul University-Cerrahpasa · Department of Mechanical Engineering</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="eyebrow">10 / Contact</div>
+            <h2>Let's connect<br>and build what's next.</h2>
+            <p>I am open to engineering opportunities, multidisciplinary collaborations, and conversations around mechanical design, CAE, structural analysis, and simulation.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ustaoglufeyzanur%40gmail.com" target="_blank" rel="noopener">Email Me <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="./assets/Feyza-Nur-Ustaoglu-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a></div>
+          </div>
+          <div class="contact-details">
+            <div class="contact-line"><span>Email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ustaoglufeyzanur%40gmail.com" target="_blank" rel="noopener">ustaoglufeyzanur@gmail.com</a></div>
+            <div class="contact-line"><span>LinkedIn</span><a href="https://www.linkedin.com/in/feyza-nur-ustaoglu-0ab19521a" target="_blank" rel="noopener">View LinkedIn Profile ↗</a></div>
+            <div class="contact-line"><span>Location</span>Istanbul, Türkiye</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© Feyza Nur Ustaoğlu. All rights reserved.</span><span class="footer-mark">DESIGN · ANALYSIS · SIMULATION</span></div></footer>
+
+  <script>
+    // Local image files live in ./assets. Keep that folder beside index.html when publishing.
+    document.querySelectorAll('img[data-local-image]').forEach((image) => {
+      image.addEventListener('error', () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'asset-image-fallback';
+        fallback.setAttribute('role', 'img');
+        fallback.textContent = `Image could not be loaded: ${image.getAttribute('src')}. Upload the complete assets folder beside index.html.`;
+        image.replaceWith(fallback);
+      }, { once: true });
+    });
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, { rootMargin: '-34% 0px -56% 0px' });
+      sections.forEach(section => activeObserver.observe(section));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
